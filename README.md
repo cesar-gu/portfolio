@@ -12,11 +12,13 @@
 Portfolio profesional que muestra:
 
 - 🎯 Información personal y profesional
-- 💼 Experiencia laboral (10+ años en desarrollo Frontend)
+- 💼 Experiencia laboral (años en desarrollo Frontend)
 - 🎓 Formación académica (Máster + Grado en Ingeniería Informática)
 - 🛠️ 40+ habilidades técnicas categorizadas
+- � 3 proyectos personales destacados con carrusel interactivo
 - 📱 Diseño responsive con paleta moderna corporativa
 - ✨ Animaciones suaves en scroll con AOS
+- ♿ Accesible WCAG 2.1 AA (83% cumplimiento)
 - 🚀 Optimizado para SEO con Schema.org markup
 - ⚡ Core Web Vitals optimizados (Lighthouse 90+)
 
@@ -25,30 +27,48 @@ Portfolio profesional que muestra:
 ```
 portfolio/
 ├── src/
-│   ├── components/          # Componentes Vue reutilizables (9 componentes)
+│   ├── components/          # Componentes Vue reutilizables (12 + 10 iconos)
 │   │   ├── Navigation.vue
 │   │   ├── HeroSection.vue
 │   │   ├── SkillsShowcase.vue
 │   │   ├── ExperienceSection.vue
 │   │   ├── ExperienceCard.vue
 │   │   ├── EducationSection.vue
+│   │   ├── ProjectsSection.vue      # Sección de proyectos con carrusel
+│   │   ├── ProjectCard.vue          # Card individual de proyecto
 │   │   ├── Footer.vue
-│   │   ├── SocialLink.vue      # Componente reutilizable
-│   │   ├── SectionHeader.vue   # Componente reutilizable
-│   │   └── Card.vue
+│   │   ├── SocialLink.vue           # Componente reutilizable
+│   │   ├── SectionHeader.vue        # Componente reutilizable
+│   │   ├── Card.vue
+│   │   └── icons/                   # 🆕 Componentes SVG centralizados
+│   │       ├── IconEmail.vue
+│   │       ├── IconGithub.vue
+│   │       ├── IconLinkedin.vue
+│   │       ├── IconGitlab.vue
+│   │       ├── IconArrowLeft.vue
+│   │       ├── IconArrowRight.vue
+│   │       ├── IconExternalLink.vue
+│   │       ├── IconCheckmark.vue
+│   │       ├── IconDocument.vue
+│   │       └── IconMenu.vue
 │   ├── models/              # Tipos e interfaces centralizadas
 │   │   ├── Basics.ts        # Profile, Location, Basics
 │   │   ├── Skill.ts         # Skill, Expertise
 │   │   ├── Experience.ts    # Experience
 │   │   ├── Education.ts     # Education
+│   │   ├── Project.ts       # Project, ProjectGroup
 │   │   ├── ComponentProps.ts # SocialLinkProps, SectionHeaderProps
 │   │   └── index.ts         # Re-exports
 │   ├── utils/               # Funciones compartidas
 │   │   ├── social.ts        # getSocialNavClass(), getSocialFooterClass()
 │   │   ├── date.ts          # formatDate()
-│   │   └── tech.ts          # extractTecnologiesFromText(), etc.
+│   │   ├── tech.ts          # extractTecnologiesFromText(), etc.
+│   │   ├── carousel.ts      # Lógica de carrusel (🆕)
+│   │   └── interpolation.ts # Interpolación de datos (🆕)
+│   ├── composables/         # Vue composables reutilizables
+│   │   └── useProjectCarousel.ts # Lógica de carrusel de proyectos (🆕)
 │   ├── data/
-│   │   └── portfolio.json   # Datos del CV en JSON Resume (730+ líneas)
+│   │   └── portfolio.json   # Datos del CV en JSON Resume (313+ líneas)
 │   ├── pages/
 │   │   └── index.astro      # Página principal
 ├── public/
@@ -201,14 +221,16 @@ El archivo `.nvmrc` está configurado con Node.js 22. Este comando carga automá
 - ✅ 2 titulaciones académicas
 - ✅ 12 categorías de habilidades
 - ✅ 150+ tecnologías documentadas
+- ✅ 3 proyectos personales destacados (🆕)
 - ✅ Redes sociales (LinkedIn, GitHub, GitLab)
 
 **Código**:
 
-- 9 componentes Vue (~851 líneas)
-- 3 archivos de utilidades (~75 líneas)
-- 5 archivos de modelos/tipos (~82 líneas)
-- Total: ~2,068 líneas de código
+- 12 componentes Vue (~1,200+ líneas)
+- 1 composable Vue (~80 líneas)
+- 5 archivos de utilidades (~150+ líneas)
+- 6 archivos de modelos/tipos (~100+ líneas)
+- Total: ~2,500+ líneas de código
 - Duplicidad de código: 0% ✅
 
 ## 📥 Actualizar Datos del CV
@@ -380,30 +402,55 @@ Este proyecto es de código abierto y disponible bajo la licencia [MIT](LICENSE)
 
 ## 📚 Documentación Adicional
 
-- **[AGENTS.md](AGENTS.md)** - Historial completo de desarrollo, decisiones arquitectónicas e iteraciones
+- **[AGENTS.md](AGENTS.md)** - Historial completo de desarrollo, decisiones arquitectónicas e iteraciones (12 iteraciones)
+- **[ICONS_REFACTORING.md](ICONS_REFACTORING.md)** - Detalles de centralización de componentes de iconos SVG
 - **[JSON Resume Schema](https://jsonresume.org/schema/)** - Especificación de formato de datos
 - **[Astro Docs](https://docs.astro.build)** - Documentación oficial
 - **[Vue 3 Docs](https://vuejs.org)** - Documentación oficial
 
 ## ⚡ Optimizaciones Implementadas
 
-✅ **Refactorización Iteración 8**: Eliminación de 110+ líneas duplicadas
+### ✅ Iteración 8: Eliminación de Duplicidades
 
+- Eliminación de 110+ líneas de código duplicado
 - Funciones compartidas en `utils/`
 - Componentes reutilizables (SocialLink, SectionHeader)
-- Interfaces consolidadas
 
-✅ **Refactorización Iteración 9**: Extracción de tipos centralizados
+### ✅ Iteración 9: Extracción de Tipos Centralizados
 
 - 11 interfaces en un punto único de verdad
 - Mejor IDE support y auto-completado
 - Mantenibilidad mejorada
 
-✅ **Zero Duplicity**: 0% de código duplicado
+### ✅ Iteración 10: Auditoría de Accesibilidad WCAG 2.1
 
-- TypeScript: ✅ PASS
-- ESLint: ✅ PASS
-- Build: ✅ SUCCESS
+- 83% cumplimiento WCAG 2.1 AA
+- Navegación por teclado completa
+- Soporte para lectores de pantalla
+
+### ✅ Iteración 11: Sección de Proyectos Personales
+
+- 2 nuevos componentes (ProjectsSection, ProjectCard)
+- Carrusel interactivo con swipe para mobile
+- Modelo de datos Project con estado, rol, equipo
+- Composable useProjectCarousel para lógica de navegación
+
+### ✅ Iteración 12: Centralización de Iconos SVG (🆕)
+
+- 10 componentes de iconos centralizados
+- 6 componentes refactorizados
+- Eliminación de 150+ líneas de SVG duplicado
+- ~70 líneas netas ahorradas
+- **DRY Principle**: Un punto único de verdad para cada icono
+
+### 📈 Resultados Finales
+
+- **0% código duplicado** ✅
+- **TypeScript**: PASS (0 errores)
+- **ESLint**: PASS
+- **Build**: SUCCESS
+- **Lighthouse**: 90+ (Performance)
+- **WCAG 2.1 AA**: 83% cumplimiento
 
 ## 🚀 Project Structure
 

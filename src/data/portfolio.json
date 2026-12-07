@@ -6,8 +6,8 @@
     "specialization": "Frontend Developer",
     "image": "/portfolio/images/profile.webp",
     "email": "cesargupe95@gmail.com",
-    "summary": "Soy desarrollador Frontend especializado en Angular y Vue con más de 10 años de experiencia creando aplicaciones web modernas, movido siempre por la curiosidad y el amor al código limpio.",
-    "summaryShort": "Desarrollador Frontend especializado en Angular y Vue con 10+ años de experiencia.",
+    "summary": "Soy desarrollador Frontend especializado en Angular y Vue con más de {year} años de experiencia creando aplicaciones web modernas, movido siempre por la curiosidad y el amor al código limpio.",
+    "summaryShort": "Desarrollador Frontend especializado en Angular y Vue con {year}+ años de experiencia.",
     "url": "https://cesar-gu.github.io/portfolio",
     "location": {
       "address": "León",
@@ -27,7 +27,7 @@
       {
         "network": "GitLab",
         "username": "cesargupe",
-        "url": "https://gitlab.com/cesargupe/groups"
+        "url": "https://gitlab.com/users/cesargupe/groups"
       }
     ],
     "featuredTechs": ["Angular", "Vue", "TypeScript", "Vanilla JS"]
@@ -35,7 +35,7 @@
   "work": [
     {
       "name": "TuLotero",
-      "position": "Desarrollador Front-end",
+      "position": "Desarrollador Frontend senior",
       "startDate": "2024-10",
       "endDate": "",
       "summary": "Diseño y desarrollo de las distintas aplicaciones web que tiene la compañía.",
@@ -71,7 +71,7 @@
       "position": "Cofundador e Ingeniero de Software",
       "startDate": "2021-02",
       "endDate": "2023-12",
-      "summary": "Desarrollo de una plataforma multiplataforma para gestionar backoffice de puntos de ocio y aplicación móvil para promocionar lugares de ocio.",
+      "summary": "Desarrollo integral multiplataforma para gestionar backoffice de puntos de ocio y aplicación móvil para promocionar lugares de ocio.",
       "highlights": [
         "Desarrollo web con Vue.js, Redux y TypeScript",
         "Autenticación JWT",
@@ -235,9 +235,9 @@
     "Angular Material"
   ],
   "expertise": {
-    "yearsExperience": "10+",
-    "technologiesMastered": "15+",
-    "projectsCompleted": "20+"
+    "startOfExperience": 2018,
+    "technologiesMastered": 15,
+    "projectsCompleted": 25
   },
   "trainings": [
     "Desarrollo con IA y GitHub Copilot",
@@ -248,5 +248,67 @@
     "Flutter: Guía completa de desarrollo para IOS y Android",
     "iOS y Swift: Curso completo de cero a profesional",
     "Machine Learning y Data Science con Python"
+  ],
+  "projects": [
+    {
+      "id": "babygrow",
+      "name": "BabyGrow",
+      "shortDescription": "Calculadora de percentiles pediátricos con gráficos interactivos, basada en datos de referencia de la OMS.",
+      "description": "Herramienta web moderna para calcular percentiles de crecimiento infantil utilizando estándares de la Organización Mundial de la Salud. Incluye gráficos interactivos, cálculo de múltiples métricas (peso, talla, IMC, perímetro cefálico) con interpolación automática y visualización intuitiva con código de colores.",
+      "url": "https://cesar-gu.github.io/babygrow",
+      "repository": "https://github.com/cesar-gu/babygrow",
+      "startDate": "2026-01",
+      "endDate": "2026-03",
+      "status": "active",
+      "featured": true,
+      "highlights": [
+        "Cálculo de 5 métricas de crecimiento con interpolación lineal",
+        "Gráficos interactivos con Chart.js",
+        "Datasets procesados de Excel a JSON"
+      ],
+      "technologies": ["Astro", "Vue", "Chart.js", "Tailwind CSS"]
+    },
+    {
+      "id": "web-analyzer",
+      "name": "Web Analyzer",
+      "shortDescription": "Herramienta web para analizar rendimiento, accesibilidad y SEO. Orientada a usuarios no técnicos.",
+      "description": "Herramienta de análisis web que utiliza la API de Lighthouse para proporcionar métricas de rendimiento y SEO de sitios web. Interfaz moderna y responsiva construida con Astro y Vue, permitiendo a usuarios no técnicos analizar fácilmente la calidad de sus páginas.",
+      "url": "https://cesar-gu.github.io/web-analyzer",
+      "repository": "https://github.com/cesar-gu/web-analyzer",
+      "startDate": "2025-12",
+      "endDate": "2026-01",
+      "status": "active",
+      "featured": true,
+      "highlights": [
+        "Análisis en tiempo real mediante API de Lighthouse",
+        "Visualización de métricas de rendimiento, accesibilidad y SEO",
+        "Interfaz intuitiva para usuarios no técnicos",
+        "Generación de reportes detallados"
+      ],
+      "technologies": ["Astro", "Vue", "Tailwind CSS", "Lighthouse API"]
+    },
+    {
+      "id": "funpoint",
+      "name": "FunPoint",
+      "shortDescription": "Plataforma integral para gestionar puntos de ocio, con administración de contenidos y análisis de datos en tiempo real.",
+      "description": "Proyecto colaborativo (grupo de 4 personas) desarrollando una plataforma integral para la gestión de espacios de ocio. Incluye aplicación web para administración de contenidos, landing page corporativa, backend con Node.js y MongoDB, y aplicaciones móviles con Flutter. El proyecto abarca desde gestión de usuarios hasta análisis de datos en tiempo real.",
+      "repository": "https://gitlab.com/funpoint-software",
+      "startDate": "2021-02",
+      "endDate": "2023-12",
+      "status": "inactive",
+      "featured": true,
+      "role": "Cofundador e Ingeniero de Software",
+      "team": "3 personas",
+      "highlights": [
+        "Desarrollo fullstack del ecosistema completo",
+        "Landing page con Nuxt.js",
+        "Aplicación móvil con Flutter para iOS y Android",
+        "Backend con Node.js, Express y MongoDB",
+        "Aplicaciones frontend con Vue.js y Redux",
+        "Autenticación JWT y autorización basada en roles",
+        "Análisis de datos en tiempo real"
+      ],
+      "technologies": ["Vue", "Vuetify", "Node", "Express", "MongoDB", "Flutter"]
+    }
   ]
 }

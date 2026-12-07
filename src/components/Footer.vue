@@ -1,6 +1,6 @@
 <template>
   <footer
-    class="bg-gradient-to-br from-gray-900 via-gray-900 to-gray-950 text-white py-16 relative overflow-hidden border-t border-gray-800"
+    class="bg-gradient-to-br from-gray-900 via-gray-900 to-gray-950 text-gray-300 py-16 relative overflow-hidden border-t border-gray-800"
     role="contentinfo"
   >
     <!-- Background elements -->
@@ -14,7 +14,13 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 md:items-center">
         <!-- About Section -->
-        <div class="group" data-aos="fade-up" data-aos-delay="0">
+        <a
+          href="#main-content"
+          class="group"
+          data-aos="fade-up"
+          data-aos-delay="0"
+          :aria-label="`Ir a ${basics.brandName}`"
+        >
           <div class="flex items-center gap-3 mb-4">
             <img src="/portfolio/favicon.svg" alt="Logo" class="w-10 h-10" />
             <span
@@ -24,13 +30,13 @@
             </span>
           </div>
           <p class="text-gray-400 text-sm leading-relaxed">
-            {{ basics.summaryShort }}
+            {{ summaryShort }}
           </p>
-        </div>
+        </a>
 
         <!-- Social Links -->
         <div data-aos="fade-up" data-aos-delay="100" class="md:text-right">
-          <h3 class="text-lg font-bold mb-6 text-white">Conecta conmigo</h3>
+          <h3 class="text-lg font-bold mb-6">Conecta conmigo</h3>
           <div class="flex gap-4 md:justify-end" role="list">
             <SocialLink
               v-for="profile in basics.profiles"
@@ -46,11 +52,7 @@
               class="group relative w-10 h-10 bg-gray-800 hover:bg-accent-orange rounded-lg flex items-center justify-center transition-all duration-300 hover:shadow-lg hover:shadow-accent-orange/50 focus:outline-none focus:ring-2 focus:ring-accent-orange"
               :title="`Email: ${basics.email}`"
             >
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
-                ></path>
-              </svg>
+              <IconEmail />
             </a>
           </div>
         </div>
@@ -81,15 +83,26 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue';
-import { getSocialFooterClass } from '../utils/social';
+import { computed } from 'vue';
 import SocialLink from './SocialLink.vue';
+import IconEmail from './icons/IconEmail.vue';
 import type { Basics } from '../models/Basics';
+import type { Expertise } from '../models/Skill';
+import { interpolateYears } from '../utils/interpolation';
 
 const props = defineProps({
   basics: {
     type: Object as PropType<Basics>,
     required: true,
   },
+  expertise: {
+    type: Object as PropType<Expertise>,
+    required: true,
+  },
+});
+
+const summaryShort = computed(() => {
+  return interpolateYears(props.basics.summaryShort, props.expertise.startOfExperience);
 });
 </script>
 
