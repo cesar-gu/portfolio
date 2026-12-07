@@ -251,6 +251,25 @@
   ],
   "projects": [
     {
+      "id": "rentfolio",
+      "name": "RentFolio",
+      "shortDescription": "Calculadora de rentabilidad inmobiliaria para inversores particulares en España, instalable como PWA.",
+      "description": "Aplicación web progresiva para analizar la rentabilidad de comprar una vivienda y alquilarla. Calcula rentabilidad bruta, neta, cashflow y ROCE en tiempo real, teniendo en cuenta el ITP de cada comunidad autónoma, la financiación hipotecaria, los gastos anuales y una estimación del IRPF del alquiler. Todos los cálculos se realizan en el navegador y los datos solo se guardan en el dispositivo del usuario.",
+      "url": "https://cesar-gu.github.io/rentfolio/",
+      "repository": "https://github.com/cesar-gu/rentfolio",
+      "startDate": "2026-11",
+      "endDate": "2026-12",
+      "status": "active",
+      "featured": true,
+      "highlights": [
+        "Cálculo en tiempo real de rentabilidad bruta, neta, cashflow y ROCE",
+        "ITP por comunidad autónoma, hipoteca a tipo fijo o variable y estimación del IRPF",
+        "Compartir cálculos mediante enlace con los datos codificados en la URL",
+        "PWA instalable con persistencia local de datos"
+      ],
+      "technologies": ["Astro", "Vue", "Tailwind CSS", "PWA"]
+    },
+    {
       "id": "babygrow",
       "name": "BabyGrow",
       "shortDescription": "Calculadora de percentiles pediátricos con gráficos interactivos, basada en datos de referencia de la OMS.",

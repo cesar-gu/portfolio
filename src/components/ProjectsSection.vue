@@ -20,7 +20,7 @@
 
       <div
         :class="{ 'px-7 sm:px-16': showControls }"
-        class="relative mt-12"
+        class="relative mt-12 xl:-mx-[77px]"
         role="list"
         aria-label="Lista de proyectos personales"
       >
@@ -48,7 +48,7 @@
 
         <button
           v-if="showControls"
-          class="absolute left-0 top-1/2 -translate-y-1/2 -ml-2 sm:ml-2 z-20 bg-white/90 hover:bg-white border border-gray-300 hover:border-primary-500 inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-lg hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all duration-200"
+          class="absolute left-0 top-1/2 -translate-y-1/2 -ml-2 sm:ml-5 2xl:ml-2 z-20 bg-white/90 hover:bg-white border border-gray-300 hover:border-primary-500 inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-lg hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all duration-200"
           aria-label="Anterior proyectos"
           @click="prev"
         >
@@ -57,7 +57,7 @@
 
         <button
           v-if="showControls"
-          class="absolute right-0 top-1/2 -translate-y-1/2 -mr-2 sm:mr-2 z-20 bg-white/90 hover:bg-white border border-gray-300 hover:border-primary-500 inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-lg hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all duration-200"
+          class="absolute right-0 top-1/2 -translate-y-1/2 -mr-2 sm:mr-5 2xl:mr-2 z-20 bg-white/90 hover:bg-white border border-gray-300 hover:border-primary-500 inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full shadow-lg hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all duration-200"
           aria-label="Siguiente proyectos"
           @click="next"
         >
